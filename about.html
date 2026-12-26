@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="About SHIELDA: why we built a private, offline-first cyber safety awareness app and what guides every lesson.">
+  <meta name="theme-color" content="#07142e">
+  <title>About SHIELDA — Cyber Safety Awareness</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 56 14v18c0 15-10 24-24 28C18 56 8 47 8 32V14z' fill='%230b2a6b'/%3E%3Cpath d='M32 4v56C18 56 8 47 8 32V14z' fill='%23e11d48' opacity='.85'/%3E%3Cpath d='m23 33 6 6 13-14' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="SHIELDA home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 3 43 10.5V23c0 11.4-7.6 18.6-19 22C12.6 41.6 5 34.4 5 23V10.5L24 3Z" fill="url(#aShield)"/><path d="m16 24 5.5 5.5L33 18" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="aShield" x1="5" y1="3" x2="43" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs></svg>
+        </span>
+        <span class="brand-text">SHIELDA</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html#intro">Cyber safety 101</a>
+        <details class="nav-drop">
+          <summary>Learn <span aria-hidden="true">▾</span></summary>
+          <div class="nav-drop-menu">
+            <a href="index.html#phishing">Phishing awareness</a>
+            <a href="index.html#essentials">Password &amp; 2FA</a>
+            <a href="index.html#scams">Online scams</a>
+            <a href="index.html#social">Social media safety</a>
+            <a href="index.html#malware">Malware</a>
+            <a href="index.html#identity">Identity theft</a>
+            <a href="index.html#cyberbullying">Cyberbullying</a>
+            <a href="index.html#privacy">Online privacy</a>
+            <a href="index.html#fake-sites">Fake websites</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>Practice <span aria-hidden="true">▾</span></summary>
+          <div class="nav-drop-menu">
+            <a href="index.html#quiz">Multiple-choice quiz</a>
+            <a href="index.html#scenarios">Real-life scenarios</a>
+            <a href="index.html#tips">Daily safety tips</a>
+            <a href="index.html#progress">Progress tracker</a>
+            <a href="index.html#guide">Reference guide</a>
+            <a href="index.html#reporting">Official reporting</a>
+            <a href="index.html#faq">FAQ</a>
+          </div>
+        </details>
+        <a href="dashboard.html">Dashboard</a>
+        <a class="nav-secondary" href="login.html">Log in</a>
+        <a class="btn btn-sm btn-primary nav-cta" href="register.html">Get started</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="about-hero">
+      <div class="container">
+        <span class="kicker">About SHIELDA</span>
+        <h1>Safety isn't fear. It's <span class="gradient-text">knowing what to do next.</span></h1>
+        <p>SHIELDA is a cyber safety awareness project built to turn confusing security advice into calm, practical habits anyone can use — without accounts, tracking, or scare tactics.</p>
+        <div class="about-actions">
+          <a class="btn btn-light btn-lg" href="register.html">Start learning free →</a>
+          <a class="btn btn-ghost btn-lg" href="dashboard.html">Open dashboard</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-mission reveal">
+        <div>
+          <span class="kicker">Why we exist</span>
+          <h2>Most online harm starts with an ordinary moment</h2>
+          <p>A rushed click on a convincing email. A reused password from an old site. A text asking for a one-time code. Security guides often bury the answer in technical jargon, leaving people to guess under pressure.</p>
+          <p>SHIELDA was created to close that gap: short, realistic lessons, plain-English explanations, and hands-on tools that build the reflex to pause and verify. We focus on the decisions real people actually face — email, messaging, social media, banking, and devices.</p>
+          <p>Our goal is not to make you a security specialist. It is to make the safe choice the easy, automatic one.</p>
+        </div>
+        <div class="principle-grid">
+          <article class="principle-card"><h3>Plain language first</h3><p>Every topic is written for humans, not engineers. Clear examples over buzzwords.</p></article>
+          <article class="principle-card"><h3>Practice, not lectures</h3><p>Interactive phishing spotters, password checks, scenarios, and quizzes make lessons stick.</p></article>
+          <article class="principle-card"><h3>Private by design</h3><p>No account required, no telemetry, no data collection. Progress stays in your browser.</p></article>
+          <article class="principle-card"><h3>Education, not monitoring</h3><p>SHIELDA never installs background hooks, keyloggers, or surveillance software.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">What's inside</span>
+          <h2>Everything in <span class="gradient-text">one place</span></h2>
+          <p>A complete, self-paced awareness toolkit you can revisit whenever something looks suspicious.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal"><div class="icon-box icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m7 7 10 10M17 7 7 17"/><circle cx="12" cy="12" r="2"/></svg></div><h3>Phishing Examples</h3><p>Annotated email, SMS, and fake-login examples plus a live red-flag spotter.</p><span class="tag tag-blue">Real patterns</span></article>
+          <article class="feature-card reveal"><div class="icon-box icon-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg></div><h3>Password &amp; 2FA</h3><p>Passphrases, password managers, and a clear ranking of two-factor methods.</p><span class="tag tag-red">Local analysis</span></article>
+          <article class="feature-card reveal"><div class="icon-box icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg></div><h3>Privacy &amp; Scams</h3><p>Social media settings, online scams, malware, identity theft, and cyberbullying guides.</p><span class="tag tag-blue">8+ topics</span></article>
+          <article class="feature-card reveal"><div class="icon-box icon-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7v5c0 5.5 3.8 8.7 9 10c5.2-1.3 9-4.5 9-10V7l-9-4Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Quizzes &amp; Progress</h3><p>Scenario quiz with answer explanations, daily tips, and a personal learning dashboard.</p><span class="tag tag-red">Explained answers</span></article>
+          <article class="feature-card reveal"><div class="icon-box icon-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m17 15 2 2 3-4"/></svg></div><h3>Searchable Guide</h3><p>Plain-English definitions and "what to do" steps for dozens of cyber safety terms.</p><span class="tag tag-blue">Quick lookup</span></article>
+          <article class="feature-card reveal"><div class="icon-box icon-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg></div><h3>Official Reporting</h3><p>Verified links to government and police reporting channels around the world.</p><span class="tag tag-red">Verified links</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="promise-box reveal">
+          <div>
+            <span class="kicker">Our promise</span>
+            <h2>Your device stays yours</h2>
+            <p>SHIELDA is an educational awareness tool. It does not monitor your activity, record keystrokes, collect personal data, or require a remote account. Optional local profiles and progress live only in your browser's storage and can be cleared at any time.</p>
+          </div>
+          <ul class="promise-list">
+            <li><span>✓</span> No tracking, analytics, or third-party ad scripts</li>
+            <li><span>✓</span> Password checks happen in memory, never saved or sent</li>
+            <li><span>✓</span> Works offline after loading, on any screen size</li>
+            <li><span>✓</span> No background processes or hidden installs</li>
+            <li><span>✓</span> Reset or delete your local progress anytime</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 3 43 10.5V23c0 11.4-7.6 18.6-19 22C12.6 41.6 5 34.4 5 23V10.5L24 3Z" fill="url(#afGrad)"/><path d="m16 24 5.5 5.5L33 18" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="afGrad" x1="5" y1="3" x2="43" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs></svg>
+          </span>
+          <span class="brand-text">SHIELDA</span>
+        </a>
+        <p class="footer-note">Cyber safety awareness, built for everyday people. No tracking, no accounts, no data collection.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#intro">Cyber safety 101</a>
+        <a href="index.html#phishing">Phishing</a>
+        <a href="index.html#reporting">Reporting</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> SHIELDA</span>
+      <span>Educational awareness tool · Not monitoring software</span>
+    </div>
+  </footer>
+</body>
+</html>

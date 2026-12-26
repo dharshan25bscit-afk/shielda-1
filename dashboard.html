@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Your SHIELDA learning dashboard: track lessons, quiz scores, protective habits, and daily cyber safety tips.">
+  <meta name="theme-color" content="#07142e">
+  <title>Learning Dashboard — SHIELDA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 56 14v18c0 15-10 24-24 28C18 56 8 47 8 32V14z' fill='%230b2a6b'/%3E%3Cpath d='M32 4v56C18 56 8 47 8 32V14z' fill='%23e11d48' opacity='.85'/%3E%3Cpath d='m23 33 6 6 13-14' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="auth.js" defer></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <div class="scrim" id="scrim"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-top">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 3 43 10.5V23c0 11.4-7.6 18.6-19 22C12.6 41.6 5 34.4 5 23V10.5L24 3Z" fill="url(#dShield)"/><path d="m16 24 5.5 5.5L33 18" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="dShield" x1="5" y1="3" x2="43" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs></svg>
+          </span>
+          <span>SHIELDA</span>
+        </a>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <span class="nav-label">Learn</span>
+        <button type="button" class="nav-item active" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg> Overview</button>
+        <button type="button" class="nav-item" data-view="lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg> Lessons <span class="nav-count" id="navLessonCount">0/8</span></button>
+        <button type="button" class="nav-item" data-view="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg> Scenario quiz</button>
+        <button type="button" class="nav-item" data-view="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3 4 7v5c0 5.2 3.4 8.4 8 10c4.6-1.6 8-4.8 8-10V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg> Safety habits <span class="nav-count" id="navHabitCount">0/8</span></button>
+        <button type="button" class="nav-item" data-view="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2h5c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg> Daily tips</button>
+        <span class="nav-label">Resources</span>
+        <button type="button" class="nav-item" data-view="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Quick guide</button>
+        <a class="nav-item" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg> Landing page</a>
+        <a class="nav-item" href="index.html#reporting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3 4 7v5c0 5.2 3.4 8.4 8 10c4.6-1.6 8-4.8 8-10V7l-8-4Z"/><path d="M12 8v5M12 16h.01"/></svg> Report cybercrime</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-card">
+          <span class="user-avatar" id="userAvatar">G</span>
+          <div><strong id="userName">Guest learner</strong><small id="userEmail">Local offline profile</small></div>
+        </div>
+        <div class="sidebar-links"><a href="about.html">About SHIELDA</a><a href="login.html">Switch account</a></div>
+        <button type="button" class="sidebar-action" id="logoutBtn">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+        <strong class="topbar-title" id="viewTitle">Overview</strong>
+        <div class="topbar-right">
+          <span class="guest-pill" id="sessionPill">Guest mode</span>
+          <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle light/dark theme">◐</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="view active" id="view-overview">
+          <div class="greeting">
+            <h1 id="greetingText">Welcome to SHIELDA</h1>
+            <p>Small, consistent steps build lasting cyber safety. Here's where you stand today.</p>
+          </div>
+          <div class="overview-grid">
+            <div class="card score-card">
+              <div class="score-ring" id="scoreRing"><div class="score-ring-inner"><strong id="scorePct">0%</strong><span>safety score</span></div></div>
+              <div class="score-copy">
+                <h2 id="scoreLevel">Getting started</h2>
+                <p id="scoreBlurb">Complete lessons and habits to raise your score.</p>
+                <div class="breakdown">
+                  <div><div class="break-row"><span>Lessons</span><b id="breakLessons">0 / 8</b></div><div class="mini-bar"><div id="barLessons"></div></div></div>
+                  <div><div class="break-row"><span>Quiz best</span><b id="breakQuiz">0%</b></div><div class="mini-bar"><div id="barQuiz"></div></div></div>
+                  <div><div class="break-row"><span>Habits</span><b id="breakHabits">0 / 8</b></div><div class="mini-bar"><div id="barHabits"></div></div></div>
+                  <div><div class="break-row"><span>Daily tips</span><b id="breakTips">0 / 12</b></div><div class="mini-bar"><div id="barTips"></div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card continue-card">
+              <span class="continue-tag">Continue learning</span>
+              <h3 id="continueTitle">Spot phishing &amp; scams</h3>
+              <p id="continueText">Start with the most common way attacks begin — a convincing message asking you to act fast.</p>
+              <button type="button" class="btn btn-primary" id="continueBtn">Open lesson →</button>
+              <a class="btn btn-outline" href="index.html#quiz">Take the full 8-question quiz</a>
+            </div>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card"><span>Lessons completed</span><strong id="statLessons">0/8</strong><small>Core awareness modules</small></div>
+            <div class="stat-card"><span>Best quiz score</span><strong id="statQuiz">0%</strong><small>Scenario knowledge check</small></div>
+            <div class="stat-card"><span>Habits enabled</span><strong id="statHabits">0/8</strong><small>Daily protective actions</small></div>
+            <div class="stat-card"><span>Tips practiced</span><strong id="statTips">0/12</strong><small>Small daily improvements</small></div>
+          </div>
+          <div class="overview-bottom">
+            <div class="card">
+              <div class="card-head"><h3>Recent activity</h3><small>Last 7 days</small></div>
+              <div class="chart" id="activityChart"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Quick actions</h3></div>
+              <div class="quick-list">
+                <button type="button" class="quick-link" data-jump="quiz">Practice scenario quiz <span>→</span></button>
+                <button type="button" class="quick-link" data-jump="habits">Review safety habits <span>→</span></button>
+                <a class="quick-link" href="index.html#fake-sites">Fake website spotter <span>→</span></a>
+                <a class="quick-link" href="index.html#guide">Full reference guide <span>→</span></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-lessons">
+          <div class="greeting"><h1>Learning modules</h1><p>Eight short lessons with practical red flags and actions you can use right away.</p></div>
+          <div class="card lesson-panel" id="lessonPanel" hidden>
+            <div class="card-head"><h2 id="lessonPanelTitle"></h2><button type="button" class="icon-btn" id="closeLesson" aria-label="Close lesson">×</button></div>
+            <p id="lessonPanelSummary" style="color:var(--muted)"></p>
+            <div class="panel-grid">
+              <div class="panel-box"><h4>Key habits</h4><ul id="lessonPoints"></ul></div>
+              <div class="panel-box"><h4>Red flags</h4><ul id="lessonFlags"></ul></div>
+            </div>
+            <div class="panel-actions">
+              <button type="button" class="btn btn-primary" id="completeLesson">Mark lesson complete ✓</button>
+              <a class="btn btn-outline" href="index.html#guide">Look up a term</a>
+            </div>
+          </div>
+          <div class="lesson-grid" id="lessonGrid"></div>
+        </section>
+
+        <section class="view" id="view-quiz">
+          <div class="greeting"><h1>Scenario quiz</h1><p>Apply what you've learned to realistic situations. Every answer includes an explanation.</p></div>
+          <div class="card dashboard-quiz" id="dashQuiz"></div>
+        </section>
+
+        <section class="view" id="view-habits">
+          <div class="greeting"><h1>Safety habits</h1><p>Tick off the protections you have in place. Saved locally on this device.</p></div>
+          <div class="card"><div class="card-head"><h3>Your checklist</h3><small id="habitProgressText">0 of 8 done</small></div><div class="check-list" id="habitList"></div></div>
+        </section>
+
+        <section class="view" id="view-tips">
+          <div class="greeting"><h1>Daily safety tips</h1><p>One small, concrete action a day. Share the same progress with the landing page.</p></div>
+          <div class="tip-hero" id="dashTipHero">
+            <span id="dashTipCategory">Password safety</span>
+            <h2 id="dashTipTitle"></h2>
+            <p id="dashTipText"></p>
+            <div class="tip-hero-actions">
+              <button type="button" class="btn btn-primary" id="dashTipDone">Mark as practiced ✓</button>
+              <button type="button" class="btn btn-outline" id="dashTipNext">Next tip →</button>
+            </div>
+          </div>
+          <div class="tip-grid" id="dashTipGrid"></div>
+        </section>
+
+        <section class="view" id="view-guide">
+          <div class="greeting"><h1>Quick guide</h1><p>Search plain-English definitions and actions. For the full guide, visit the <a class="link-red" href="index.html#guide" style="color:var(--red-500);font-weight:700">landing page reference</a>.</p></div>
+          <div class="card">
+            <label class="sr-only" for="dashGuideSearch">Search quick guide</label>
+            <input class="guide-search" id="dashGuideSearch" type="search" placeholder="Search phishing, passkey, VPN...">
+            <div class="guide-list" id="dashGuideList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

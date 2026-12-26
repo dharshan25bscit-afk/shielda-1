@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SHIELDA is an offline-first cyber safety awareness app that teaches phishing defense, password hygiene, and everyday privacy through interactive lessons and scenarios.">
+  <meta name="theme-color" content="#07142e">
+  <title>SHIELDA — Cyber Safety Awareness</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 56 14v18c0 15-10 24-24 28C18 56 8 47 8 32V14z' fill='%230b2a6b'/%3E%3Cpath d='M32 4v56C18 56 8 47 8 32V14z' fill='%23e11d48' opacity='.85'/%3E%3Cpath d='m23 33 6 6 13-14' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="SHIELDA home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 3 43 10.5V23c0 11.4-7.6 18.6-19 22C12.6 41.6 5 34.4 5 23V10.5L24 3Z" fill="url(#shieldGrad)"/>
+            <path d="m16 24 5.5 5.5L33 18" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="shieldGrad" x1="5" y1="3" x2="43" y2="45" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563eb"/>
+                <stop offset="1" stop-color="#e11d48"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">SHIELDA</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <details class="nav-drop">
+          <summary>Learn <span aria-hidden="true">▾</span></summary>
+          <div class="nav-drop-menu">
+            <a href="#intro">Cyber safety 101</a>
+            <a href="#features">Features</a>
+            <a href="#phishing">Phishing awareness</a>
+            <a href="#essentials">Password &amp; 2FA</a>
+            <a href="#scams">Online scams</a>
+            <a href="#social">Social media safety</a>
+            <a href="#malware">Malware</a>
+            <a href="#identity">Identity theft</a>
+            <a href="#cyberbullying">Cyberbullying</a>
+            <a href="#privacy">Online privacy</a>
+            <a href="#fake-sites">Fake websites</a>
+            <a href="#modules">Modules</a>
+          </div>
+        </details>
+        <details class="nav-drop">
+          <summary>Practice <span aria-hidden="true">▾</span></summary>
+          <div class="nav-drop-menu">
+            <a href="#demo">Interactive demo</a>
+            <a href="#quiz">Multiple-choice quiz</a>
+            <a href="#scenarios">Real-life scenarios</a>
+            <a href="#tips">Daily safety tips</a>
+            <a href="#progress">Progress tracker</a>
+            <a href="#guide">Reference guide</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </details>
+        <a href="#reporting">Reporting</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a class="nav-secondary" href="login.html">Log in</a>
+        <a class="btn btn-sm btn-primary nav-cta" href="register.html">Get started</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><span class="pulse-dot"></span> Cyber safety, made simple</span>
+          <h1>Think before you <span class="gradient-text">click.</span><br>Stay ahead of every <span class="accent-red">threat.</span></h1>
+          <p class="lead">SHIELDA turns everyday digital risks into clear, practical habits. Learn to spot phishing, build stronger passwords, and protect your privacy — with interactive lessons that work completely offline.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="register.html">Get SHIELDA free <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline btn-lg" href="#demo">Try the live demo</a>
+          </div>
+          <ul class="hero-trust" aria-label="Key guarantees">
+            <li><span class="check" aria-hidden="true">✓</span> No account needed</li>
+            <li><span class="check" aria-hidden="true">✓</span> Offline-first</li>
+            <li><span class="check" aria-hidden="true">✓</span> Zero tracking</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="orb orb-blue"></div>
+          <div class="orb orb-red"></div>
+          <div class="shield-stage">
+            <div class="ring ring-outer"></div>
+            <div class="ring ring-mid"></div>
+            <div class="ring ring-inner"></div>
+            <div class="shield-core">
+              <svg viewBox="0 0 200 220" fill="none">
+                <defs>
+                  <linearGradient id="bigShield" x1="20" y1="10" x2="180" y2="210" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#3b82f6"/>
+                    <stop offset="0.55" stop-color="#1d4ed8"/>
+                    <stop offset="1" stop-color="#e11d48"/>
+                  </linearGradient>
+                  <linearGradient id="shieldSplit" x1="20" y1="10" x2="100" y2="210" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#ef4444" stop-opacity="0.9"/>
+                    <stop offset="1" stop-color="#be123c" stop-opacity="0.85"/>
+                  </linearGradient>
+                </defs>
+                <path d="M100 8 184 40v74c0 56-36 90-84 104C52 204 16 170 16 114V40L100 8Z" fill="url(#bigShield)"/>
+                <path d="M100 8 184 40v74c0 56-36 90-84 104V8Z" fill="url(#shieldSplit)"/>
+                <path d="M100 8 184 40v74c0 56-36 90-84 104C52 204 16 170 16 114V40L100 8Z" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+                <path d="m68 114 22 22 44-48" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="float-chip chip-phish"><span class="chip-icon">!</span><div><strong>Phishing link</strong><small>Blocked by awareness</small></div></div>
+          <div class="float-chip chip-pass"><span class="chip-icon">✓</span><div><strong>Password hardened</strong><small>Local check · 0 bytes sent</small></div></div>
+          <div class="float-chip chip-score"><span class="score-mini">92</span><div><strong>Safety score</strong><small>Level up your habits</small></div></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <span>Spot phishing</span><i></i><span>Build stronger passwords</span><i></i><span>Protect your privacy</span><i></i><span>Practice real scenarios</span><i></i><span>Track your safety score</span><i></i>
+            <span>Spot phishing</span><i></i><span>Build stronger passwords</span><i></i><span>Protect your privacy</span><i></i><span>Practice real scenarios</span><i></i><span>Track your safety score</span><i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section intro-section" id="intro">
+      <div class="container intro-grid">
+        <div class="intro-copy reveal">
+          <span class="kicker">Start with the basics</span>
+          <h2>What is <span class="gradient-text">cyber safety?</span></h2>
+          <p>Cyber safety is the set of everyday habits that keep your accounts, devices, and personal information out of the wrong hands. It is less about complicated software and more about the split-second decisions you make when a message, link, or download asks for your trust.</p>
+          <p>Most incidents begin with something ordinary: a rushed click, a reused password, an unexpected attachment, or an overly public post. The good news is that recognizing those moments — and knowing what to do next — protects you far better than any tool alone.</p>
+          <div class="intro-actions">
+            <a class="btn btn-primary" href="register.html">Start learning free <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#modules">Browse modules</a>
+          </div>
+        </div>
+
+        <div class="intro-pillars reveal">
+          <article class="pillar pillar-blue">
+            <span class="pillar-step">01</span>
+            <h3>Recognize</h3>
+            <p>Spot phishing, impersonation, and manipulation before you engage. Pause when something feels urgent or too good to be true.</p>
+          </article>
+          <article class="pillar pillar-red">
+            <span class="pillar-step">02</span>
+            <h3>Protect</h3>
+            <p>Use unique passphrases, two-factor authentication, and thoughtful privacy settings to shrink your exposure.</p>
+          </article>
+          <article class="pillar pillar-blue">
+            <span class="pillar-step">03</span>
+            <h3>Respond</h3>
+            <p>If something goes wrong, act quickly: disconnect, change credentials, report it, and follow a clear recovery checklist.</p>
+          </article>
+          <div class="intro-note">
+            <span class="note-icon" aria-hidden="true">!</span>
+            <p><strong>Remember:</strong> You never have to be a security expert. You just need a reliable instinct and a short checklist you can actually follow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Built for real life</span>
+          <h2>Everything you need to <span class="gradient-text">stay safe online</span></h2>
+          <p>Short, practical tools that turn security advice into everyday reflexes — no jargon, no fear tactics.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="icon-box icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m7 7 10 10M17 7 7 17"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <h3>Phishing Radar</h3>
+            <p>Learn the red flags in emails, texts, and links — urgent language, lookalike domains, and fake logins.</p>
+            <span class="tag tag-blue">Scenario practice</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-box icon-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>
+            </div>
+            <h3>Password Lab</h3>
+            <p>Test password strength instantly and locally. Get clear feedback on length, patterns, and reuse risks.</p>
+            <span class="tag tag-red">Never stored</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-box icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>
+            </div>
+            <h3>Privacy Checklist</h3>
+            <p>Work through device, account, and social-sharing habits with a checklist that remembers your progress.</p>
+            <span class="tag tag-blue">Step by step</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-box icon-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7v5c0 5.5 3.8 8.7 9 10c5.2-1.3 9-4.5 9-10V7l-9-4Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Safety Score</h3>
+            <p>See your awareness grow as you finish lessons, ace quizzes, and tick off protective habits.</p>
+            <span class="tag tag-red">Progress tracking</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-box icon-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m17 15 2 2 3-4"/></svg>
+            </div>
+            <h3>Bite-Sized Lessons</h3>
+            <p>Clear 2-minute modules with real examples, red flags, and actions you can take right away.</p>
+            <span class="tag tag-blue">8 core topics</span>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon-box icon-red">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M9 12h6"/></svg>
+            </div>
+            <h3>Offline &amp; Private</h3>
+            <p>Everything runs on your device. No sign-up, no tracking, no data leaving your phone.</p>
+            <span class="tag tag-red">Privacy first</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="demo">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Interactive preview</span>
+          <h2>Practice your instincts <span class="gradient-text">right here</span></h2>
+          <p>Two of SHIELDA's hands-on tools, live on this page.</p>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-card reveal" id="passwordDemo">
+            <div class="demo-head">
+              <span class="demo-badge badge-red">Password Lab</span>
+              <h3>How strong is your password?</h3>
+              <p>Type a sample password to check. Analysis happens in your browser — nothing is saved or sent.</p>
+            </div>
+            <label class="sr-only" for="passwordInput">Password to test</label>
+            <div class="password-field">
+              <input id="passwordInput" type="password" placeholder="Enter a sample password" autocomplete="off" spellcheck="false">
+              <button id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <div class="meter" role="progressbar" aria-label="Password strength" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="strengthMeter">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="strength-row">
+              <strong id="strengthLabel">Start typing</strong>
+              <span id="strengthHint">Use 12+ characters with a mix of words, symbols, and numbers.</span>
+            </div>
+            <ul class="signal-list" id="signalList" aria-live="polite"></ul>
+          </div>
+
+          <div class="demo-card reveal" id="phishDemo">
+            <div class="demo-head">
+              <span class="demo-badge badge-blue">Phishing Radar</span>
+              <h3>Spot the red flags</h3>
+              <p>Click the suspicious parts of this message to reveal why they are dangerous.</p>
+            </div>
+            <div class="mock-email" id="mockEmail">
+              <div class="mail-top">
+                <span class="mail-avatar">S</span>
+                <div>
+                  <div class="mail-from">Secure Support &lt;alert@secur3-bank-verify.com&gt;</div>
+                  <div class="mail-subject">URGENT: Your account will be suspended in 2 hours</div>
+                </div>
+              </div>
+              <div class="mail-body">
+                <p>Dear valued customer,</p>
+                <p>We detected unusual activity. <button type="button" class="flag-target" data-flag="urgency">Act immediately within 2 hours</button> or your account will be locked.</p>
+                <p>Please <button type="button" class="flag-target" data-flag="link">http://secur3-bank-verify.com/login-verify</button> and enter your password and one-time code to confirm your identity.</p>
+                <p class="mail-foot">Do not reply. <button type="button" class="flag-target" data-flag="sender">Sent from alert@secur3-bank-verify.com</button></p>
+              </div>
+            </div>
+            <div class="phish-status">
+              <span id="flagCount">0 of 3 red flags found</span>
+              <button type="button" class="text-btn" id="resetFlags">Reset</button>
+            </div>
+            <p class="flag-explain" id="flagExplain" aria-live="polite">Tap a highlighted phrase to see the warning sign.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section phishing-section" id="phishing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Phishing awareness</span>
+          <h2>Spot the con <span class="accent-red">before it lands</span></h2>
+          <p>Phishing is a message that pretends to be from someone you trust to get you to click, log in, or pay. Here are the patterns it relies on.</p>
+        </div>
+
+        <div class="phish-examples">
+          <article class="example-card reveal">
+            <div class="example-top">
+              <span class="demo-badge badge-red">Example 1 · Email</span>
+              <span class="channel">"IT Helpdesk"</span>
+            </div>
+            <div class="example-quote">
+              <div><strong>From:</strong> it-support@company-secure-update.net</div>
+              <div><strong>Subject:</strong> ACTION REQUIRED: Password expires in 2 hours</div>
+              <p>Your mailbox will be disabled unless you confirm your credentials at <code>http://company-secure-update.net/verify</code> immediately.</p>
+            </div>
+            <div class="example-flags">
+              <strong>Red flags</strong>
+              <ul>
+                <li>Fake lookalike domain (<code>-secure-update.net</code>) and plain <code>http://</code></li>
+                <li>Manufactured deadline to push you into acting fast</li>
+                <li>Asks for your password — IT never needs it</li>
+              </ul>
+            </div>
+            <div class="example-safe"><span aria-hidden="true">✓</span> <strong>Safer move:</strong> Open your company portal from a saved bookmark or ask IT through a known channel.</div>
+          </article>
+
+          <article class="example-card reveal">
+            <div class="example-top">
+              <span class="demo-badge badge-blue">Example 2 · SMS / "Smishing"</span>
+              <span class="channel">Text message</span>
+            </div>
+            <div class="example-quote sms-quote">
+              <p><strong>Unknown sender:</strong> "Parcel held: address unreadable. Pay $1.99 redelivery fee at <code>bit.ly/4xPq2r</code> within 24h or item returns."</p>
+            </div>
+            <div class="example-flags">
+              <strong>Red flags</strong>
+              <ul>
+                <li>Unsolicited message from an unknown number</li>
+                <li>Shortened link hides the real destination</li>
+                <li>Small "fee" designed to harvest card details</li>
+              </ul>
+            </div>
+            <div class="example-safe"><span aria-hidden="true">✓</span> <strong>Safer move:</strong> Check tracking on the retailer's official app or website — never through a text link.</div>
+          </article>
+
+          <article class="example-card reveal">
+            <div class="example-top">
+              <span class="demo-badge badge-red">Example 3 · Fake login page</span>
+              <span class="channel">Cloned site</span>
+            </div>
+            <div class="example-quote">
+              <p>A page that looks exactly like your bank, with a familiar logo and a "Secure Sign In" form — but the address bar reads <code>yourbank-login.verify-account.co</code> instead of <code>yourbank.com</code>.</p>
+            </div>
+            <div class="example-flags">
+              <strong>Red flags</strong>
+              <ul>
+                <li>The real domain is buried as a subdomain or misspelled</li>
+                <li>Asks for your password <em>and</em> one-time code together</li>
+                <li>Padlock alone doesn't prove who owns the site</li>
+              </ul>
+            </div>
+            <div class="example-safe"><span aria-hidden="true">✓</span> <strong>Safer move:</strong> Read the domain from right to left before the first slash, and type it yourself or use the official app.</div>
+          </article>
+        </div>
+
+        <div class="cheatsheet reveal">
+          <div>
+            <span class="kicker">Quick cheat sheet</span>
+            <h3>Five signs it's probably phishing</h3>
+            <ul class="flag-list">
+              <li><span>1</span> Urgency, threats, or pressure to act now</li>
+              <li><span>2</span> Sender address doesn't match the organization</li>
+              <li><span>3</span> Links to misspelled, shortened, or unexpected domains</li>
+              <li><span>4</span> Requests for passwords, one-time codes, or gift cards</li>
+              <li><span>5</span> Generic greetings, typos, or unexpected attachments</li>
+            </ul>
+          </div>
+          <div class="golden-rule">
+            <span class="rule-icon" aria-hidden="true">↗</span>
+            <h3>The golden rule</h3>
+            <p><strong>Stop. Verify independently. Report.</strong></p>
+            <p>Don't use the link or phone number inside a suspicious message. Open the official app, type the known address, or call a number you already trust. If you clicked or shared something, change your password immediately and tell your provider.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="essentials">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Your first line of defense</span>
+          <h2>Password safety &amp; <span class="gradient-text">two-factor authentication</span></h2>
+          <p>Two habits stop the majority of account takeovers. Here is what actually works — and why.</p>
+        </div>
+
+        <div class="essentials-grid">
+          <article class="essential-card reveal">
+            <div class="essential-head">
+              <span class="demo-badge badge-blue">01 · Passwords</span>
+              <h3>Long, unique, and never reused</h3>
+              <p>A strong password is not about strange symbols you can't remember. Length and uniqueness do the heavy lifting: a four-word passphrase like <code>copper-lantern-river-42</code> is far harder to crack than <code>P@ssw0rd!</code>.</p>
+            </div>
+            <ul class="do-list">
+              <li><span>✓</span> Use 12+ characters, ideally a passphrase of random words</li>
+              <li><span>✓</span> Give every account its own password — reuse lets one breach unlock many</li>
+              <li><span>✓</span> Let a password manager generate and remember them for you</li>
+              <li><span>✓</span> Change a password immediately if a service reports a breach</li>
+            </ul>
+            <ul class="dont-list">
+              <li><span>×</span> Names, birthdays, pet names, or "123456"</li>
+              <li><span>×</span> Sharing passwords by text, email, or with "support"</li>
+              <li><span>×</span> Saving them in plain text notes or browser screenshots</li>
+            </ul>
+          </article>
+
+          <article class="essential-card reveal">
+            <div class="essential-head">
+              <span class="demo-badge badge-red">02 · Two-factor authentication</span>
+              <h3>A second lock on every important account</h3>
+              <p>2FA (also called MFA) requires something beyond your password — a code, a device, or a fingerprint. Even if someone steals your password, they still cannot get in without that second factor.</p>
+            </div>
+            <div class="factor-tiers">
+              <div class="tier tier-strong">
+                <span class="tier-label">Strongest</span>
+                <div><strong>Passkeys &amp; hardware security keys</strong><p>Phishing-resistant; tied to your device or a physical key.</p></div>
+              </div>
+              <div class="tier tier-good">
+                <span class="tier-label">Good</span>
+                <div><strong>Authenticator app</strong><p>Time-based codes that work offline (e.g. an Authenticator app).</p></div>
+              </div>
+              <div class="tier tier-basic">
+                <span class="tier-label">Basic</span>
+                <div><strong>SMS codes</strong><p>Better than nothing, but vulnerable to SIM-swap and intercept.</p></div>
+              </div>
+              <div class="tier tier-avoid">
+                <span class="tier-label">Avoid</span>
+                <div><strong>Email codes as your only 2FA</strong><p>If your email is compromised, the second lock opens too.</p></div>
+              </div>
+            </div>
+            <div class="essential-tip"><span aria-hidden="true">!</span> Save your recovery codes offline when you enable 2FA, and never share a one-time code with anyone — no legitimate company will ever ask for it.</div>
+          </article>
+        </div>
+
+        <div class="setup-strip reveal">
+          <span class="setup-title">Turn it on in 3 steps</span>
+          <div class="setup-steps">
+            <div><b>1</b> Open Security settings on your email, banking, and social accounts</div>
+            <div><b>2</b> Choose an authenticator app or passkey where available</div>
+            <div><b>3</b> Store backup codes somewhere safe and offline</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section scams-section" id="scams">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Online scam awareness</span>
+          <h2>If it feels too good, <span class="accent-red">pause</span></h2>
+          <p>Scams sell a story — easy money, urgent danger, or instant romance — to get you to send money, share codes, or install something. Knowing the scripts makes them easy to recognize.</p>
+        </div>
+
+        <div class="scam-grid">
+          <article class="scam-card reveal">
+            <span class="scam-num">01</span>
+            <h3>Fake investments &amp; "guaranteed returns"</h3>
+            <p>Ads or messages promise quick profits in crypto, stocks, or a "private platform" with a friendly coach who shows fake gains.</p>
+            <div class="scam-sign"><strong>Watch for:</strong> guaranteed returns, pressure to "invest more", withdrawals blocked unless you pay a fee.</div>
+          </article>
+          <article class="scam-card reveal">
+            <span class="scam-num">02</span>
+            <h3>Romance &amp; friendship scams</h3>
+            <p>Someone builds trust over weeks, then hits a sudden crisis — a medical bill, a stuck trip, or a business opportunity — and asks for help.</p>
+            <div class="scam-sign"><strong>Watch for:</strong> refusing to meet or video-call, declarations of love very fast, requests for gift cards or transfers.</div>
+          </article>
+          <article class="scam-card reveal">
+            <span class="scam-num">03</span>
+            <h3>Tech-support &amp; pop-up scams</h3>
+            <p>A full-screen "VIRUS DETECTED" alert gives a phone number; the "technician" asks you to install remote-access software and pay for a fix.</p>
+            <div class="scam-sign"><strong>Watch for:</strong> unsolicited calls, demands to install remote-control apps, payment in gift cards or crypto.</div>
+          </article>
+          <article class="scam-card reveal">
+            <span class="scam-num">04</span>
+            <h3>Fake shops &amp; delivery fees</h3>
+            <p>Too-cheap listings, cloned storefronts, or "unpaid customs / redelivery" texts lead to a checkout page that steals your card.</p>
+            <div class="scam-sign"><strong>Watch for:</strong> unfamiliar domains, bank-transfer-only payment, no real contact details or reviews.</div>
+          </article>
+          <article class="scam-card reveal">
+            <span class="scam-num">05</span>
+            <h3>Job &amp; task scams</h3>
+            <p>An offer for easy remote work starts with small "tasks" or an upfront "training / equipment" fee, then disappears or asks for more.</p>
+            <div class="scam-sign"><strong>Watch for:</strong> paying to work, vague job descriptions, chat-only interviews, requests to move money for others.</div>
+          </article>
+          <article class="scam-card reveal">
+            <span class="scam-num">06</span>
+            <h3>Prize, giveaway &amp; gift-card scams</h3>
+            <p>"You won!" messages ask for a processing fee or your bank details to release a prize you never entered.</p>
+            <div class="scam-sign"><strong>Watch for:</strong> fees to claim winnings, gift-card payment demands, tight deadlines to stop you from checking.</div>
+          </article>
+        </div>
+
+        <div class="scam-playbook reveal">
+          <div class="playbook-head">
+            <span class="kicker">The common pattern</span>
+            <h3>How almost every scam works</h3>
+          </div>
+          <div class="playbook-steps">
+            <div><span>1 · Hook</span><strong>A strong emotion</strong><p>Fear, excitement, greed, or affection gets your attention.</p></div>
+            <div><span>2 · Pressure</span><strong>Urgency &amp; secrecy</strong><p>"Act now", "don't tell anyone" — no time to verify.</p></div>
+            <div><span>3 · Payoff</span><strong>Money or access</strong><p>Transfers, gift cards, crypto, codes, or remote access.</p></div>
+          </div>
+          <div class="playbook-rule">
+            <strong>Break the cycle:</strong> pause for 10 minutes, verify through an independent official channel, and never pay or share codes under pressure. Report suspicious messages to your platform and local cybercrime reporting service.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="social">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Social media safety</span>
+          <h2>Share with care, <span class="gradient-text">not on autopilot</span></h2>
+          <p>Every post, tag, and DM is a clue. A few small settings keep your personal life yours.</p>
+        </div>
+
+        <div class="social-grid">
+          <article class="social-card reveal">
+            <span class="social-tag">Privacy settings</span>
+            <h3>Lock down your audience</h3>
+            <p>Set profiles to private where possible, limit who can message you or see your friends list, and review app permissions regularly.</p>
+          </article>
+          <article class="social-card reveal">
+            <span class="social-tag">Oversharing</span>
+            <h3>Don't post live location or ID</h3>
+            <p>Travel dates, boarding passes, keys, badges, and "home alone" posts tell strangers when and where you are. Share after you're back.</p>
+          </article>
+          <article class="social-card reveal">
+            <span class="social-tag">Connections</span>
+            <h3>Verify before accepting</h3>
+            <p>Fake accounts copy photos and names. Check mutual connections or confirm through another channel before accepting or replying.</p>
+          </article>
+          <article class="social-card reveal">
+            <span class="social-tag">Direct messages</span>
+            <h3>Links in DMs are high-risk</h3>
+            <p>Treat unexpected links, "viral" quizzes, and investment pitches in DMs like phishing — especially when they ask for login or payment.</p>
+          </article>
+          <article class="social-card reveal">
+            <span class="social-tag">Account security</span>
+            <h3>Use a unique password + 2FA</h3>
+            <p>Enable two-factor authentication on every social account and turn off login alerts? No — turn them <strong>on</strong> so you spot suspicious sign-ins fast.</p>
+          </article>
+          <article class="social-card reveal">
+            <span class="social-tag">Reputation &amp; wellbeing</span>
+            <h3>Pause before you post</h3>
+            <p>Screenshots outlive stories. Avoid posting settings that reveal your routines, and use block/report tools without hesitation when someone crosses a line.</p>
+          </article>
+        </div>
+
+        <div class="social-check reveal">
+          <span class="kicker">60-second check</span>
+          <h3>Quick social privacy audit</h3>
+          <ul>
+            <li><span>✓</span> Profile and posts visible only to people I trust</li>
+            <li><span>✓</span> Two-factor authentication enabled on every account</li>
+            <li><span>✓</span> Location tagging and "find me" features reviewed</li>
+            <li><span>✓</span> Old apps and third-party quizzes disconnected</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="malware">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Malware awareness</span>
+          <h2>Know what <span class="accent-red">harmful software</span> looks like</h2>
+          <p>Malware is software built to harm, spy on, or take control of a device. Understanding how it arrives makes it much easier to keep out.</p>
+        </div>
+
+        <div class="malware-types">
+          <div class="malware-type reveal"><strong>Ransomware</strong><p>Locks or encrypts your files and demands payment. Keep offline backups so you never have to negotiate.</p></div>
+          <div class="malware-type reveal"><strong>Trojan</strong><p>Disguised as a useful app or update, then opens a backdoor for attackers once installed.</p></div>
+          <div class="malware-type reveal"><strong>Spyware &amp; keyloggers</strong><p>Quietly records activity, screenshots, or keystrokes. Only install software from sources you trust and review app permissions.</p></div>
+          <div class="malware-type reveal"><strong>Adware &amp; browser hijackers</strong><p>Floods you with pop-ups, changes your search engine, or redirects to shady sites.</p></div>
+        </div>
+
+        <div class="malware-grid">
+          <div class="malware-block reveal">
+            <span class="demo-badge badge-red">How it spreads</span>
+            <h3>Common entry points</h3>
+            <ul class="bullet-list">
+              <li>Attachments and "invoice" or "resume" documents you weren't expecting</li>
+              <li>Fake app stores, modified apps, and "free" versions of paid software</li>
+              <li>Fake browser or security update pop-ups</li>
+              <li>Malicious links in email, texts, ads, and DMs</li>
+              <li>Untrusted USB drives or unsafe public downloads</li>
+            </ul>
+          </div>
+          <div class="malware-block reveal">
+            <span class="demo-badge badge-blue">Warning signs</span>
+            <h3>When something feels off</h3>
+            <ul class="bullet-list">
+              <li>Sudden slowness, crashes, or high battery/data use</li>
+              <li>New browser toolbars, homepages, or pop-ups you didn't add</li>
+              <li>Apps asking for permissions that don't match their job</li>
+              <li>Unknown apps installed, or accounts signing in without you</li>
+              <li>Files renamed, encrypted, or a ransom note appears</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="prevention-strip reveal">
+          <div>
+            <span class="kicker">Prevention checklist</span>
+            <h3>Six habits that keep malware out</h3>
+          </div>
+          <div class="prevention-items">
+            <div><span>1</span> Install OS and app updates promptly</div>
+            <div><span>2</span> Download only from official stores and publishers</div>
+            <div><span>3</span> Keep reputable antivirus / built-in protection on</div>
+            <div><span>4</span> Don't open unexpected attachments or enable macros</div>
+            <div><span>5</span> Review app permissions and remove unused apps</div>
+            <div><span>6</span> Back up important files offline and test restores</div>
+          </div>
+          <p class="prevention-response"><strong>If you suspect an infection:</strong> disconnect from the internet, don't pay a ransom, run a trusted scan, change passwords from a clean device, and report it. SHIELDA is purely educational — it never installs monitoring software or runs background hooks.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="identity">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Identity theft awareness</span>
+          <h2>Your identity is <span class="gradient-text">valuable data</span></h2>
+          <p>Identity theft happens when someone uses your personal details — name, ID number, bank or account info — to impersonate you, open accounts, or spend your money.</p>
+        </div>
+
+        <div class="identity-grid">
+          <div class="identity-card reveal">
+            <span class="demo-badge badge-red">Where it starts</span>
+            <h3>How details get stolen</h3>
+            <ul class="bullet-list">
+              <li>Data breaches at companies that store your information</li>
+              <li>Phishing pages collecting logins, ID numbers, or one-time codes</li>
+              <li>Stolen mail, receipts, and documents thrown away intact</li>
+              <li>Shoulder-surfing at ATMs, checkouts, or public desks</li>
+              <li>Oversharing birthdays, addresses, and travel plans online</li>
+            </ul>
+          </div>
+          <div class="identity-card reveal">
+            <span class="demo-badge badge-blue">Early warning signs</span>
+            <h3>Something doesn't add up</h3>
+            <ul class="bullet-list">
+              <li>Bills, parcels, or account letters for things you never ordered</li>
+              <li>Unexpected "password reset" or "new sign-in" alerts</li>
+              <li>A sudden drop in credit score or unfamiliar accounts</li>
+              <li>Collection calls about debts you don't recognize</li>
+              <li>Your usual mail stops arriving (address may have been changed)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="response-box reveal">
+          <div class="response-lead">
+            <span class="kicker">Act fast</span>
+            <h3>If you suspect identity theft</h3>
+            <p>Speed limits the damage. Take these steps in order and keep copies of everything you report.</p>
+          </div>
+          <ol class="response-steps">
+            <li><b>1</b><div><strong>Contact the affected institution</strong><p>Freeze or lock the account, dispute unauthorized transactions, and request a new card or number.</p></div></li>
+            <li><b>2</b><div><strong>Change compromised credentials</strong><p>Use unique new passwords from a clean device and enable two-factor authentication.</p></div></li>
+            <li><b>3</b><div><strong>Place a fraud alert or credit freeze</strong><p>Contact the credit bureaus to stop new accounts from being opened in your name.</p></div></li>
+            <li><b>4</b><div><strong>File an official report</strong><p>Report the theft to your local police or national identity-theft reporting service and keep the reference number.</p></div></li>
+            <li><b>5</b><div><strong>Monitor and document</strong><p>Review statements regularly, save correspondence, and follow up on every dispute.</p></div></li>
+          </ol>
+        </div>
+
+        <div class="identity-habits reveal">
+          <strong>Everyday protection:</strong> shred sensitive paper, collect mail promptly, minimize what you share online, use unique passwords and 2FA, and check account alerts rather than waiting for a monthly statement.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cyberbullying">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Cyberbullying awareness</span>
+          <h2>Kindness is a <span class="gradient-text">safety skill</span> too</h2>
+          <p>Cyberbullying is repeated harm, harassment, or humiliation through messages, posts, or shared content. It can follow someone home, 24/7 — and it is never the target's fault.</p>
+        </div>
+
+        <div class="cyber-grid">
+          <div class="cyber-block reveal">
+            <span class="demo-badge badge-red">What it can look like</span>
+            <h3>Common forms</h3>
+            <ul class="bullet-list">
+              <li>Insults, threats, or relentless unwanted messages</li>
+              <li>Spreading rumors, private photos, or screenshots without consent</li>
+              <li>Impersonating someone to embarrass or isolate them</li>
+              <li>Doxxing: publishing someone's address, phone, or workplace</li>
+              <li>Deliberately excluding, tagging, or dogpiling someone</li>
+            </ul>
+          </div>
+          <div class="cyber-block reveal">
+            <span class="demo-badge badge-blue">If you are targeted</span>
+            <h3>Protect yourself step by step</h3>
+            <ol class="response-steps">
+              <li><b>1</b><div><strong>Don't retaliate</strong><p>Replying often escalates it. Step away before responding.</p></div></li>
+              <li><b>2</b><div><strong>Save evidence</strong><p>Take screenshots with dates, usernames, and links before blocking or deleting.</p></div></li>
+              <li><b>3</b><div><strong>Block, mute, and report</strong><p>Use platform tools and tighten who can contact or comment on you.</p></div></li>
+              <li><b>4</b><div><strong>Tell someone you trust</strong><p>A friend, parent, teacher, or counselor can help — you don't have to handle it alone.</p></div></li>
+              <li><b>5</b><div><strong>Escalate threats</strong><p>Report physical threats, doxxing, or non-consensual images to the platform and authorities.</p></div></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="upstander reveal">
+          <div>
+            <span class="kicker">Be an upstander</span>
+            <h3>If you see it happening</h3>
+            <p>Don't amplify cruelty by liking, forwarding, or piling on. Check in privately with the person targeted, report the content, and step in safely when it's appropriate.</p>
+          </div>
+          <div class="upstander-list">
+            <div><strong>Pause</strong><span>Before you share or comment, ask: would this hurt someone?</span></div>
+            <div><strong>Support</strong><span>A private message of support matters more than a public argument.</span></div>
+            <div><strong>Report</strong><span>Use platform reporting and involve a trusted adult or moderator.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="privacy">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Online privacy protection</span>
+          <h2>Keep your data <span class="gradient-text">yours</span></h2>
+          <p>Privacy isn't about hiding — it's about choosing what you share, who sees it, and how long it sticks around.</p>
+        </div>
+
+        <div class="privacy-grid">
+          <article class="privacy-card reveal"><span>01</span><h3>Share less by default</h3><p>Give only the details a service truly needs. Skip optional fields, fake answers to non-essential security questions, and avoid linking accounts together unnecessarily.</p></article>
+          <article class="privacy-card reveal"><span>02</span><h3>Audit app permissions</h3><p>Review camera, microphone, contacts, and location access. Grant "while using" instead of "always", and remove apps you no longer use.</p></article>
+          <article class="privacy-card reveal"><span>03</span><h3>Tame tracking &amp; cookies</h3><p>Use your browser's tracking protection, clear or limit third-party cookies, and turn off ad personalization where available.</p></article>
+          <article class="privacy-card reveal"><span>04</span><h3>Be careful on public Wi-Fi</h3><p>Open networks can expose unencrypted traffic. Avoid sensitive logins or payments on them, or use a trusted VPN and confirm the network name with staff.</p></article>
+          <article class="privacy-card reveal"><span>05</span><h3>Clean up photos &amp; metadata</h3><p>Photos can carry GPS location and device details. Strip metadata before sharing and turn off location tagging in your camera app.</p></article>
+          <article class="privacy-card reveal"><span>06</span><h3>Use your data rights</h3><p>Most platforms let you download, delete, or limit your data. Periodically delete old accounts, searches, and saved activity you no longer need.</p></article>
+        </div>
+
+        <div class="privacy-sweep reveal">
+          <div>
+            <span class="kicker">Monthly routine</span>
+            <h3>10-minute privacy sweep</h3>
+            <p>Small, repeatable checks beat one big overhaul.</p>
+          </div>
+          <ul>
+            <li><span>✓</span> Review recent app permissions and location access</li>
+            <li><span>✓</span> Check active sessions and sign out of old devices</li>
+            <li><span>✓</span> Clean up saved passwords, cookies, and old accounts</li>
+            <li><span>✓</span> Review who can see your posts and tagged photos</li>
+            <li><span>✓</span> Confirm backups are encrypted and recovery options current</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fake-sites">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Spot fake websites</span>
+          <h2>Read the address bar <span class="accent-red">before you trust</span></h2>
+          <p>Fake sites copy logos and colors perfectly. The address bar is where the disguise usually breaks.</p>
+        </div>
+
+        <div class="url-anatomy reveal">
+          <span class="anatomy-label">How to read a URL</span>
+          <div class="url-bar"><span>https://</span><b>login</b><i>.</i><b>yourbank</b><i>.</i><strong>com</strong><em>/signin</em></div>
+          <div class="url-legend">
+            <div><b>https://</b><span>Encrypted connection — does NOT prove who owns the site.</span></div>
+            <div><b>login.yourbank</b><span>Subdomain — can be any word before the real domain.</span></div>
+            <div><strong>com</strong><span>Registered domain — read from the right before the first slash. This is the owner.</span></div>
+            <div><em>/signin</em><span>Path — just a page on that site; anyone can name it anything.</span></div>
+          </div>
+          <p class="url-rule"><strong>Rule of thumb:</strong> the domain immediately left of the first single slash is who actually controls the page. Compare it character by character with the official address.</p>
+        </div>
+
+        <div class="fake-grid">
+          <article class="fake-card reveal">
+            <span class="demo-badge badge-red">Trick 1 · Subdomain spoofing</span>
+            <div class="fake-url"><span>https://</span>yourbank.com.verify-session<strong>.net</strong>/login</div>
+            <p>Looks like "yourbank.com" at a glance, but the real domain is <strong>verify-session.net</strong>. A padlock only means the connection is encrypted.</p>
+          </article>
+          <article class="fake-card reveal">
+            <span class="demo-badge badge-red">Trick 2 · Typosquatting</span>
+            <div class="fake-url"><span>https://</span>paypa1-secure<strong>.com</strong>/account</div>
+            <p>One character swapped ("1" for "l") or an extra word is enough to fool a hurried reader. Check closely, especially on mobile.</p>
+          </article>
+          <article class="fake-card reveal">
+            <span class="demo-badge badge-red">Trick 3 · Lookalike letters</span>
+            <div class="fake-url"><span>https://</span>xn--micros0ft-9za<strong>.com</strong></div>
+            <p>Punycode (<code>xn--</code>) hides non-Latin lookalike characters that render like normal letters. Be wary of unfamiliar <code>xn--</code> domains.</p>
+          </article>
+        </div>
+
+        <div class="url-check reveal">
+          <div>
+            <span class="kicker">Quick test</span>
+            <h3>Legit or fake?</h3>
+            <p>Tap your answer for each address to check your instinct.</p>
+          </div>
+          <div class="url-quiz" id="urlQuiz"></div>
+        </div>
+
+        <div class="url-tips reveal">
+          <strong>Five habits that protect you:</strong> type known addresses yourself or use bookmarks, let your password manager autofill (it won't match a fake domain), never enter a one-time code from a link you just received, close urgent "update now" pop-ups and go to the official app, and check for spelling errors or generic greetings on the page.
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="quiz">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Knowledge check</span>
+          <h2>Test your <span class="gradient-text">cyber instincts</span></h2>
+          <p>Eight real-world scenarios. Pick the safest answer and get an explanation for every choice.</p>
+        </div>
+
+        <div class="quiz-card reveal" id="quizApp">
+          <div class="quiz-top">
+            <div class="quiz-progress-label"><span id="quizStep">Question 1 of 8</span><span id="quizScore">Score: 0</span></div>
+            <div class="quiz-bar"><div id="quizBarFill"></div></div>
+          </div>
+          <div id="quizBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scenarios">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Real-life practice</span>
+          <h2>What would <span class="accent-red">you</span> do?</h2>
+          <p>Everyday moments where a split-second choice matters. Decide first, then reveal the safer response.</p>
+        </div>
+
+        <div class="scenario-grid" id="scenarioGrid">
+          <article class="scenario-card reveal">
+            <span class="scenario-tag">Work · Gift-card request</span>
+            <h3>"I'm in a meeting, buy 3 gift cards for a client"</h3>
+            <p>A message from your boss's name arrives late Friday asking you to buy gift cards and send the codes immediately. It says to keep it quiet.</p>
+            <button type="button" class="reveal-btn">Reveal safer response</button>
+            <div class="scenario-answer" hidden><strong>Call your boss on a known number.</strong> Executive gift-card scams rely on urgency and secrecy. Never buy or share codes based on a message alone; verify through a second channel and report the impersonation.</div>
+          </article>
+
+          <article class="scenario-card reveal">
+            <span class="scenario-tag">Public Wi-Fi · Banking</span>
+            <h3>Free Wi-Fi at the airport, and you need to pay a bill</h3>
+            <p>You're low on mobile data and see an open network called "Airport_Free_WiFi". You need to check your bank balance before your flight.</p>
+            <button type="button" class="reveal-btn">Reveal safer response</button>
+            <div class="scenario-answer" hidden><strong>Wait or use mobile data.</strong> If you must connect, confirm the exact network name with staff, avoid logging in to sensitive accounts, and use a trusted VPN. Watch for lookalike "evil twin" hotspots.</div>
+          </article>
+
+          <article class="scenario-card reveal">
+            <span class="scenario-tag">Social media · Hacked friend</span>
+            <h3>A friend suddenly DMs a "miracle crypto" link</h3>
+            <p>Someone you know sends an urgent message promising double returns and asks you to sign in with your wallet to "help them out".</p>
+            <button type="button" class="reveal-btn">Reveal safer response</button>
+            <div class="scenario-answer" hidden><strong>Don't click — check with them elsewhere.</strong> Their account may be compromised. Message or call them on a number you already trust, don't connect your wallet, and report the fake message.</div>
+          </article>
+
+          <article class="scenario-card reveal">
+            <span class="scenario-tag">Email · Unexpected attachment</span>
+            <h3>"Invoice #8841" from a vendor you don't recognize</h3>
+            <p>An email with a ZIP attachment says payment is overdue and threatens to suspend service unless you open it right away.</p>
+            <button type="button" class="reveal-btn">Reveal safer response</button>
+            <div class="scenario-answer" hidden><strong>Don't open the attachment.</strong> Check the sender's full address, verify with known accounts-payable contacts, and confirm through your own portal. Unexpected archives andOffice documents are common malware carriers.</div>
+          </article>
+
+          <article class="scenario-card reveal">
+            <span class="scenario-tag">Device loss · Lost phone</span>
+            <h3>Your phone disappears on the train</h3>
+            <p>It has your email, banking app, and saved logins. You get home and realize it is gone.</p>
+            <button type="button" class="reveal-btn">Reveal safer response</button>
+            <div class="scenario-answer" hidden><strong>Act fast from another device.</strong> Use "Find My Device" to locate or remotely wipe it, change your key passwords (starting with email), revoke active sessions, contact your carrier to block the SIM, and report the loss.</div>
+          </article>
+
+          <article class="scenario-card reveal">
+            <span class="scenario-tag">Privacy · App permission</span>
+            <h3>A flashlight app wants your contacts and location</h3>
+            <p>You install a simple free utility and it asks for access to contacts, camera, and background location before it will open.</p>
+            <button type="button" class="reveal-btn">Reveal safer response</button>
+            <div class="scenario-answer" hidden><strong>Deny and uninstall.</strong> A flashlight has no reason to read contacts or track location. Review permissions before granting, choose "while using" when relevant, and pick apps from reputable publishers.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="tips">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Daily safety tip</span>
+          <h2>One small habit <span class="gradient-text">each day</span></h2>
+          <p>A 30-second action a day builds stronger instincts than a one-time crash course.</p>
+        </div>
+
+        <div class="tip-feature reveal" id="tipFeature">
+          <div class="tip-feature-left">
+            <span class="demo-badge badge-blue" id="tipCategory">Password safety</span>
+            <h3 id="tipTitle">Your daily tip</h3>
+            <p id="tipText"></p>
+            <div class="tip-actions">
+              <button type="button" class="btn btn-primary" id="tipDone">Mark as practiced ✓</button>
+              <button type="button" class="btn btn-outline" id="tipNext">Next tip →</button>
+            </div>
+          </div>
+          <div class="tip-feature-right">
+            <span class="tip-counter"><strong id="tipPracticed">0</strong> / <span id="tipTotal">12</span> practiced</span>
+            <div class="tip-progress"><div id="tipProgressFill"></div></div>
+            <p>Your progress is saved locally in this browser. No account required.</p>
+            <a class="link-red" href="dashboard.html">Open learning dashboard →</a>
+          </div>
+        </div>
+
+        <div class="tip-grid" id="tipGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="progress">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Learning progress tracker</span>
+          <h2>See your <span class="gradient-text">awareness grow</span></h2>
+          <p>Track what you've covered across the core topics. Everything is stored locally on this device.</p>
+        </div>
+
+        <div class="tracker-wrap reveal" id="trackerWrap">
+          <div class="tracker-summary">
+            <div class="tracker-ring">
+              <div id="trackerPct">0%</div>
+              <span>complete</span>
+            </div>
+            <div>
+              <h3 id="trackerLevel">Getting started</h3>
+              <p id="trackerDetail">Mark topics as studied to build your safety score.</p>
+              <div class="tracker-badges" id="trackerBadges"></div>
+            </div>
+          </div>
+          <div class="tracker-list" id="trackerList"></div>
+          <div class="tracker-foot">
+            <span id="trackerCount">0 of 8 topics studied</span>
+            <div>
+              <button type="button" class="text-btn" id="trackerReset">Reset progress</button>
+              <a class="btn btn-sm btn-primary" href="dashboard.html">Open full dashboard →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="guide">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Reference guide</span>
+          <h2>Cyber safety, <span class="gradient-text">explained in plain English</span></h2>
+          <p>Search common terms, threats, and actions whenever you need a quick, clear answer.</p>
+        </div>
+
+        <div class="guide-wrap reveal" id="guideApp">
+          <div class="guide-controls">
+            <label class="sr-only" for="guideSearch">Search the cyber safety guide</label>
+            <div class="guide-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="guideSearch" type="search" placeholder="Search phishing, passkey, VPN, ransomware..." autocomplete="off">
+              <button type="button" id="guideClear" aria-label="Clear search" hidden>×</button>
+            </div>
+            <div class="guide-filters" id="guideFilters" role="group" aria-label="Filter by category"></div>
+          </div>
+          <div class="guide-meta"><span id="guideCount"></span></div>
+          <div class="guide-list" id="guideList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="modules">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Curriculum</span>
+          <h2>Eight modules. <span class="gradient-text">Real-world protection.</span></h2>
+          <p>Every module ends with a quick scenario check so the lesson actually sticks.</p>
+        </div>
+        <div class="module-grid">
+          <div class="module-card reveal"><span class="module-num">01</span><h3>Phishing &amp; Scams</h3><p>Spot spoofed emails, smishing texts, and fake support calls.</p></div>
+          <div class="module-card reveal"><span class="module-num">02</span><h3>Password Hygiene</h3><p>Passphrases, managers, and why reuse is the biggest risk.</p></div>
+          <div class="module-card reveal"><span class="module-num">03</span><h3>Two-Factor Auth</h3><p>App codes and passkeys vs. SMS, plus SIM-swap awareness.</p></div>
+          <div class="module-card reveal"><span class="module-num">04</span><h3>Privacy Settings</h3><p>App permissions, location sharing, and overshooting on social.</p></div>
+          <div class="module-card reveal"><span class="module-num">05</span><h3>Public Wi-Fi</h3><p>Why open networks are risky and how to use them safely.</p></div>
+          <div class="module-card reveal"><span class="module-num">06</span><h3>Malware &amp; Updates</h3><p>Safe downloads, fake apps, and the power of timely updates.</p></div>
+          <div class="module-card reveal"><span class="module-num">07</span><h3>Social Engineering</h3><p>Recognize urgency, authority, and manipulation tactics.</p></div>
+          <div class="module-card reveal"><span class="module-num">08</span><h3>If Something Goes Wrong</h3><p>Containment steps, reporting, and recovery checklists.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">How it works</span>
+          <h2>Small steps, <span class="accent-red">lasting habits</span></h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card reveal"><span class="step-num">1</span><h3>Pick a topic</h3><p>Start with what matters today — a suspicious email, a weak password, or a privacy setting.</p></div>
+          <div class="step-card reveal"><span class="step-num">2</span><h3>Practice the scenario</h3><p>Interact with realistic examples and get instant, plain-English explanations.</p></div>
+          <div class="step-card reveal"><span class="step-num">3</span><h3>Build your score</h3><p>Complete checklists and quizzes to watch your cyber safety score climb.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="reporting">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Official reporting</span>
+          <h2>Report it to the <span class="gradient-text">right channel</span></h2>
+          <p>Reporting helps investigators connect cases and protect others. Use official government or police channels — never a link or phone number from the suspicious message itself.</p>
+        </div>
+
+        <div class="report-grid">
+          <article class="report-card reveal">
+            <span class="report-region">United States</span>
+            <h3>FBI Internet Crime Complaint Center (IC3)</h3>
+            <p>Cyber-enabled fraud, scams, hacking, and cyber threats.</p>
+            <a href="https://complaint.ic3.gov/" target="_blank" rel="noopener noreferrer">File a complaint at complaint.ic3.gov ↗</a>
+            <a href="https://reportfraud.ftc.gov/" target="_blank" rel="noopener noreferrer">Consumer scams: ReportFraud.ftc.gov ↗</a>
+            <a href="https://identitytheft.gov/" target="_blank" rel="noopener noreferrer">Identity theft: IdentityTheft.gov ↗</a>
+          </article>
+          <article class="report-card reveal">
+            <span class="report-region">United Kingdom</span>
+            <h3>Report Fraud (UK national reporting)</h3>
+            <p>Fraud and cybercrime in England, Wales and Northern Ireland. Call 999 if you are in immediate danger.</p>
+            <a href="https://reportfraud.police.uk/" target="_blank" rel="noopener noreferrer">reportfraud.police.uk ↗</a>
+            <a href="https://www.ncsc.gov.uk/" target="_blank" rel="noopener noreferrer">NCSC guidance: ncsc.gov.uk ↗</a>
+          </article>
+          <article class="report-card reveal">
+            <span class="report-region">Canada</span>
+            <h3>Report Cybercrime and Fraud</h3>
+            <p>National reporting system shared with the RCMP and Canadian Anti-Fraud Centre; notify local police too.</p>
+            <a href="https://reportcyberandfraud.canada.ca/" target="_blank" rel="noopener noreferrer">reportcyberandfraud.canada.ca ↗</a>
+          </article>
+          <article class="report-card reveal">
+            <span class="report-region">Australia</span>
+            <h3>Scamwatch &amp; ReportCyber</h3>
+            <p>Report scams to Scamwatch and cybercrime incidents to the Australian Cyber Security Centre.</p>
+            <a href="https://scamwatch.gov.au/report-a-scam" target="_blank" rel="noopener noreferrer">scamwatch.gov.au/report-a-scam ↗</a>
+            <a href="https://cyber.gov.au/submit-a-report" target="_blank" rel="noopener noreferrer">cyber.gov.au/submit-a-report ↗</a>
+          </article>
+          <article class="report-card reveal">
+            <span class="report-region">India</span>
+            <h3>National Cyber Crime Reporting Portal</h3>
+            <p>All cybercrime complaints, including financial fraud and online abuse. Call 1930 for financial cyber fraud.</p>
+            <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in ↗</a>
+          </article>
+          <article class="report-card reveal">
+            <span class="report-region">European Union &amp; elsewhere</span>
+            <h3>National police &amp; Europol</h3>
+            <p>Europol directs you to your country's official police reporting channel. Always contact local police for urgent threats.</p>
+            <a href="https://europol.europa.eu/report-a-crime" target="_blank" rel="noopener noreferrer">europol.europa.eu/report-a-crime ↗</a>
+            <a href="https://ownyouronline.govt.nz/personal/get-help-now/" target="_blank" rel="noopener noreferrer">New Zealand: Own Your Online ↗</a>
+          </article>
+        </div>
+
+        <div class="report-checklist reveal">
+          <div>
+            <span class="kicker">Before you file</span>
+            <h3>What to include in a report</h3>
+            <p>Also report the content to the platform where it appeared (email provider, social network, bank, or app store) and contact your bank immediately if money moved.</p>
+          </div>
+          <ul>
+            <li><span>1</span> Dates, times, and the full sender address or phone number</li>
+            <li><span>2</span> Screenshots, message text, and suspicious URLs or usernames</li>
+            <li><span>3</span> Transaction IDs, amounts, and account numbers involved</li>
+            <li><span>4</span> Steps you already took (password changes, freezes, blocks)</li>
+          </ul>
+        </div>
+        <p class="report-note">Links point to official government and law-enforcement services. Always check the address bar before entering personal details, and use your local emergency number if you are in immediate danger.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Frequently asked questions</span>
+          <h2>Good to <span class="gradient-text">know</span></h2>
+          <p>Plain answers to the questions people ask most about staying safe online.</p>
+        </div>
+        <div class="faq-toolbar reveal">
+          <label class="sr-only" for="faqSearch">Search frequently asked questions</label>
+          <input id="faqSearch" type="search" placeholder="Search questions..." autocomplete="off">
+          <div class="faq-filters" id="faqFilters" role="group" aria-label="Filter FAQs by topic"></div>
+        </div>
+        <div class="faq-list reveal" id="faqList">
+          <details data-cat="About" open>
+            <summary>Does SHIELDA need an account or internet connection?</summary>
+            <p>No. SHIELDA is offline-first: lessons, quizzes, checklists, and tools work on your device without signing up or connecting to a server. Creating a local profile is optional and is stored only in this browser.</p>
+          </details>
+          <details data-cat="Privacy">
+            <summary>Will my passwords or personal data be collected?</summary>
+            <p>Never. The password analyzer checks input locally in memory and does not store, log, or transmit it. Your progress, quiz results, and daily tips stay on your device in browser storage and can be reset at any time.</p>
+          </details>
+          <details data-cat="About">
+            <summary>Who is SHIELDA for?</summary>
+            <p>Anyone who wants practical cyber safety habits — students, families, and small teams. Content is written in plain language without technical jargon.</p>
+          </details>
+          <details data-cat="About">
+            <summary>Does it replace antivirus or security software?</summary>
+            <p>No. SHIELDA builds awareness and decision-making skills; it is an educational companion, not antivirus, a VPN, or monitoring software.</p>
+          </details>
+          <details data-cat="Passwords">
+            <summary>Is a long passphrase really better than a short complex password?</summary>
+            <p>Yes. Length dramatically increases the number of combinations an attacker must try. Four or more random words are both easier to remember and harder to crack than something like "P@ssw0rd!" — as long as you use a different one for every account.</p>
+          </details>
+          <details data-cat="Accounts">
+            <summary>Which two-factor authentication method should I choose?</summary>
+            <p>Passkeys and hardware security keys are strongest because they resist phishing. An authenticator app is a great next choice. SMS is better than no 2FA but can be bypassed by SIM swapping; avoid relying on email codes alone.</p>
+          </details>
+          <details data-cat="Threats">
+            <summary>What should I do if I clicked a phishing link?</summary>
+            <p>Disconnect from the page, close it, and change that password from a known official app or typed address. If you entered a card or one-time code, contact your bank immediately, enable or reset 2FA, and report the incident.</p>
+          </details>
+          <details data-cat="Threats">
+            <summary>Does the padlock or "https://" mean a website is safe?</summary>
+            <p>Only that the connection to that domain is encrypted. Fake sites use HTTPS too. Check the registered domain immediately left of the first single slash and compare it to the official address.</p>
+          </details>
+          <details data-cat="Privacy">
+            <summary>Do I need a VPN all the time?</summary>
+            <p>Not usually on trusted home or mobile networks. A reputable VPN is most useful on public Wi-Fi, where it encrypts your traffic. A VPN does not protect you from phishing or malicious downloads.</p>
+          </details>
+          <details data-cat="Threats">
+            <summary>How do I know if my device has malware?</summary>
+            <p>Watch for sudden slowdowns, unusual pop-ups, new browser toolbars, unexpected apps, high battery or data use, or files being renamed. Run a scan with trusted built-in or official security tools and keep your OS updated.</p>
+          </details>
+          <details data-cat="Accounts">
+            <summary>What are the first steps if I suspect identity theft?</summary>
+            <p>Contact affected institutions to lock accounts, change passwords from a clean device, place a fraud alert or credit freeze, file an official report, and keep copies of everything. See the Identity Theft and Reporting sections for details.</p>
+          </details>
+          <details data-cat="Threats">
+            <summary>What should I do about cyberbullying or doxxing?</summary>
+            <p>Don't retaliate. Save screenshots with dates and usernames, block and report the accounts, tell someone you trust, and escalate threats or non-consensual images to the platform and local authorities.</p>
+          </details>
+        </div>
+        <p class="faq-empty" id="faqEmpty" hidden>No questions match your search. Try another keyword or choose "All".</p>
+      </div>
+    </section>
+
+    <section class="cta-section" id="download">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <span class="kicker">Ready when you are</span>
+          <h2>Make safe choices <span class="gradient-text">automatic.</span></h2>
+          <p>Start building stronger cyber habits today — free, private, and entirely on your terms.</p>
+          <div class="cta-actions">
+            <a class="btn btn-light btn-lg" href="register.html">Create your free account <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost btn-lg" href="#demo">Try the tools</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 3 43 10.5V23c0 11.4-7.6 18.6-19 22C12.6 41.6 5 34.4 5 23V10.5L24 3Z" fill="url(#fGrad)"/><path d="m16 24 5.5 5.5L33 18" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="fGrad" x1="5" y1="3" x2="43" y2="45" gradientUnits="userSpaceOnUse"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs></svg>
+          </span>
+          <span class="brand-text">SHIELDA</span>
+        </a>
+        <p class="footer-note">Cyber safety awareness, built for everyday people. No tracking, no accounts, no data collection.</p>
+      </div>
+      <div class="footer-links">
+        <a href="about.html">About SHIELDA</a>
+        <a href="#intro">Cyber safety 101</a>
+        <a href="#phishing">Phishing</a>
+        <a href="#features">Features</a>
+        <a href="#demo">Live demo</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> SHIELDA</span>
+      <span>Educational awareness tool · Not monitoring software</span>
+    </div>
+  </footer>
+</body>
+</html>
